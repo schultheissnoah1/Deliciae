@@ -9,6 +9,7 @@
 @font-face{font-family:'IBM Plex Mono';src:url(../fonts/plex-mono.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 
 html,body{overscroll-behavior:none}
+[hidden]{display:none!important}
 
 body{margin:0;background:#3B0F17}
 *,*::before,*::after{box-sizing:border-box}
