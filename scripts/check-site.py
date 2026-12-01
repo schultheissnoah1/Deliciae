@@ -24,11 +24,11 @@ class Page(HTMLParser):
 root = Path("_site")
 base = sys.argv[1].rstrip("/")
 pages = {path.relative_to(root): Page(path) for path in root.rglob("*.html")}
-expected = {Path(name) / "index.html" for name in ("", "services", "our-work")}
+expected = {Path(name) / "index.html" for name in ("", "aircraft-and-services", "our-work", "about", "consultation", "legal")}
 errors = [f"Missing page {path}" for path in sorted(expected - pages.keys())]
 
 for path, page in pages.items():
-    allowed_scripts = ["assets/comparisons.js"] if path == Path("index.html") else []
+    allowed_scripts = []
     if any(script not in allowed_scripts for script in page.scripts):
         errors.append(f"{path}: unexpected script")
     for reference in page.links:
