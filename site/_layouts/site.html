@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="preload" href="{{ '/assets/fonts/cormorant-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/manrope.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/deliciae.css' | relative_url }}">
+</head>
+<body>
+<div style="font-family:'Manrope', 'Helvetica Neue', Arial, sans-serif;color:#2A1E20;background:#F8F3EA;min-width:0">
+{% include header.html %}
+{{ content }}
+{% include footer.html %}
+</div>
+</body>
+</html>
