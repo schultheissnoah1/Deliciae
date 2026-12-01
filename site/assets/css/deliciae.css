@@ -41,7 +41,7 @@ details.lang[open] .chev{transform:rotate(180deg)}
 @media (prefers-reduced-motion: reduce){*,*::before{animation:none!important;transition:none!important}}
 
 /* About: cabin photo toggle (pure CSS radio buttons) */
-.gr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.gr{position:fixed;top:50%;left:0;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .gs{position:absolute;inset:0;cursor:pointer;transition:opacity .7s ease}
 .gs2{opacity:0;pointer-events:none}
 #abg2:checked~.win .gs1{opacity:0;pointer-events:none}#abg2:checked~.win .gs2{opacity:1;pointer-events:auto}
