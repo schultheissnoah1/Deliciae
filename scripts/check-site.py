@@ -28,7 +28,7 @@ expected = {Path(name) / "index.html" for name in ("", "aircraft-and-services", 
 errors = [f"Missing page {path}" for path in sorted(expected - pages.keys())]
 
 for path, page in pages.items():
-    allowed_scripts = [f"{base}/assets/js/state.js"]
+    allowed_scripts = [f"{base}/assets/js/state.js", f"{base}/assets/js/consultation.js"]
     if any(script not in allowed_scripts for script in page.scripts):
         errors.append(f"{path}: unexpected script")
     for reference in page.links:

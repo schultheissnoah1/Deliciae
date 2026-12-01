@@ -6,6 +6,9 @@
   function show(key) {
     for (var i = 0; i < sections.length; i++) sections[i].hidden = sections[i].getAttribute('data-state') !== key;
   }
+  // ?tab=<state> opens a page on that state (e.g. /legal/?tab=privacy).
+  var tab = new URLSearchParams(window.location.search).get('tab');
+  if (tab && document.querySelector('[data-state="' + tab + '"]')) show(tab);
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-set]');
     if (!button) return;
