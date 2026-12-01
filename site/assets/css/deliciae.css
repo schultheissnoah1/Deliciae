@@ -48,3 +48,6 @@ details.lang[open] .chev{transform:rotate(180deg)}
 .gd{display:block;width:26px;height:17px;padding:8px 0;background:#A68E60;background-clip:content-box;opacity:.35;cursor:pointer;transition:opacity .3s ease,width .4s ease}
 .gd:hover{opacity:.7}#abg1:checked~.gdots .gd1,#abg2:checked~.gdots .gd2{opacity:1;width:44px}
 #abg1:focus-visible~.gdots .gd1,#abg2:focus-visible~.gdots .gd2{outline:2px solid #A68E60;outline-offset:3px}
+
+/* Consultation: the consent box unlocks once the Privacy Policy link has been opened */
+#consent[data-locked]{opacity:.45;cursor:not-allowed}
