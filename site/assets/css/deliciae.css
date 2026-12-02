@@ -54,13 +54,13 @@ details.lang[open] .chev{transform:rotate(180deg)}
 
 /* Home hero: exactly one screen tall on every device. */
 main > section[aria-labelledby="h-h"]{min-height:100vh!important;min-height:100svh!important}
-/* Tablets and computers: the jet mark is locked in place directly above the headline, its tail
-   level with "The Sky", so it never covers the longer lines at any screen size or browser zoom.
+/* Tablets and computers: the jet mark is locked in place directly above the headline, centred
+   between the middle of the page and the right edge of the CONTACT button, its tail level with "The Sky", so it never covers the longer lines at any screen size or browser zoom.
    It shrinks on short screens, and the headline scales with the screen height, so the whole
    section always fits one screen. */
 @media (min-width:761px){
   main > section[aria-labelledby="h-h"]{--hero-h1:clamp(44px,min(7vw,9.5vh),96px);height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:112px}
-  main > section[aria-labelledby="h-h"] > img{position:relative!important;left:auto!important;top:auto!important;flex:0 1 auto;min-height:64px;width:clamp(260px,43vw,620px)!important;margin:0 0 calc(var(--hero-h1) * -.9) 50%;object-fit:contain!important;object-position:left bottom!important;pointer-events:none}
+  main > section[aria-labelledby="h-h"] > img{position:relative!important;left:auto!important;top:auto!important;flex:0 1 auto;min-height:64px;width:calc(50% - clamp(20px, 6vw, 120px))!important;max-height:calc(clamp(260px,43vw,620px) / 2);margin:0 0 calc(var(--hero-h1) * -.9) 50%;object-fit:contain!important;object-position:center bottom!important;pointer-events:none}
   main > section[aria-labelledby="h-h"] > div{position:relative!important;padding-top:0!important;padding-bottom:clamp(32px,min(6vw,6vh),88px)!important}
   main > section[aria-labelledby="h-h"] h1{font-size:var(--hero-h1)!important}
   main > section[aria-labelledby="h-h"] h1 + p{margin-bottom:clamp(24px,min(7vw,6vh),100px)!important}
