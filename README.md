@@ -1,6 +1,6 @@
 # Deliciae
 
-This repository contains the source for the [Deliciae website](https://schultheissnoah1.github.io/Deliciae/). Site files live in `site/`.
+This repository contains the source for the [Deliciae website](https://www.deliciae-detailing.com/). Site files live in `site/`.
 
 ## Pull request previews
 
