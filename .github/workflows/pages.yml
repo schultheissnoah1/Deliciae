@@ -34,8 +34,8 @@ jobs:
           bundler-cache: true
       - name: Build and check the site
         run: |
-          JEKYLL_ENV=production bundle exec jekyll build --source site --destination _site --baseurl /Deliciae
-          python3 scripts/check-site.py /Deliciae
+          JEKYLL_ENV=production bundle exec jekyll build --source site --destination _site --baseurl ""
+          python3 scripts/check-site.py ""
       - name: Build open pull request previews
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
