@@ -68,3 +68,6 @@ main > section[aria-labelledby="h-h"]{min-height:100vh!important;min-height:100s
 /* Consultation: tighter spacing around the country menu, so the phone number box is as wide as possible */
 #ph-cc{padding-right:18px!important}
 div:has(> span > #ph-cc){gap:10px!important}
+
+/* Photos: no long-press save menu, no selection and no dragging (see assets/js/protect.js) */
+img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
