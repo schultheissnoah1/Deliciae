@@ -1,0 +1,55 @@
+name: Check live site
+
+# Run by hand from the Actions tab after a deploy or a DNS change:
+#   Actions > Check live site > Run workflow.
+# The offline tests also run on pull requests that change the checks.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site address (e.g. https://deliciae.pages.dev or https://deliciae-detailing.com)
+        required: false
+        default: https://deliciae-detailing.com
+      domain:
+        description: Domain to check DNS, mail records and HTTPS for (leave empty before the move)
+        required: false
+        default: deliciae-detailing.com
+      send_test:
+        description: Send one test email through Resend (needs the RESEND_API_KEY repository secret)
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - scripts/check-live.py
+      - tests/**
+      - .github/workflows/check-live.yml
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Offline tests for the checks
+        run: python3 -m unittest discover -s tests -v
+
+  live:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the live site
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          URL: ${{ inputs.url }}
+          DOMAIN: ${{ inputs.domain }}
+          SEND_TEST: ${{ inputs.send_test }}
+        run: |
+          args=()
+          [ -n "$URL" ] && args+=(--url "$URL")
+          [ -n "$DOMAIN" ] && args+=(--domain "$DOMAIN")
+          [ "$SEND_TEST" = "true" ] && args+=(--send-test)
+          python3 scripts/check-live.py "${args[@]}"
