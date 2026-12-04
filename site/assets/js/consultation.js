@@ -56,19 +56,6 @@
     for (var i = 0; i < parts.length; i++) parts[i].hidden = parts[i].getAttribute('data-state') !== key;
     window.scrollTo(0, 0);
   }
-  // The consent box can only be ticked after the Privacy Policy has been opened.
-  // It stays required, so the browser still asks for it before sending.
-  var consent = document.getElementById('consent');
-  var privacy = form.querySelector('[data-privacy-link]');
-  if (consent && privacy) {
-    var unlock = function () { consent.removeAttribute('data-locked'); };
-    privacy.addEventListener('click', unlock);
-    privacy.addEventListener('auxclick', unlock);
-    consent.addEventListener('click', function (event) {
-      if (consent.hasAttribute('data-locked')) { event.preventDefault(); privacy.focus(); }
-    });
-  }
-
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     show('sent');
