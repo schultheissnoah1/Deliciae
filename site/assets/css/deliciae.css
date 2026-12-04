@@ -67,3 +67,7 @@ main > section[aria-labelledby="h-h"]{min-height:100vh!important;min-height:100s
 }
 /* Very short windows: let the section grow rather than squeeze anything */
 @media (min-width:761px) and (max-height:540px){main > section[aria-labelledby="h-h"]{height:auto}}
+
+/* Consultation: tighter spacing around the country menu, so the phone number box is as wide as possible */
+#ph-cc{padding-right:18px!important}
+div:has(> span > #ph-cc){gap:10px!important}
