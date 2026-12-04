@@ -14,7 +14,7 @@ while IFS=$'\t' read -r number sha; do
   if git fetch --no-tags --depth=1 origin "$sha" &&
     git archive "$sha" site | tar -x -C "$source_dir" &&
     JEKYLL_ENV=production bundle exec jekyll build --safe --source "$source_dir/site" \
-      --destination "$source_dir/output" --baseurl "/Deliciae/previews/pr-$number" &&
+      --destination "$source_dir/output" --baseurl "/previews/pr-$number" &&
     [[ -f "$source_dir/output/index.html" ]]; then
     mkdir -p "$(dirname "$destination")"
     mv "$source_dir/output" "$destination"
