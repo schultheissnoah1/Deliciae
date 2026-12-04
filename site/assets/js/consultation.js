@@ -73,6 +73,23 @@
     event.preventDefault();
     show('sent');
   });
+  // Phone: size the country menu to the country that is selected (not its widest entry),
+  // so the number box gets the rest of the row and the whole number stays visible.
+  var cc = document.getElementById('ph-cc');
+  if (cc) {
+    var ruler = document.createElement('canvas').getContext('2d');
+    var fitCountry = function () {
+      var st = getComputedStyle(cc), opt = cc.options[cc.selectedIndex];
+      if (!opt) return;
+      ruler.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+      var pad = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight);
+      cc.style.width = Math.ceil(ruler.measureText(opt.text).width + pad + 2) + 'px';
+    };
+    cc.addEventListener('change', fitCountry);
+    fitCountry();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCountry);
+  }
+
   document.addEventListener('click', function (event) {
     var back = event.target.closest('[data-set="form"]');
     if (back) { event.preventDefault(); show('form'); }
