@@ -16,9 +16,15 @@ function reply(status, message) {
 async function send(env, mail) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      // Resend refuses requests without a User-Agent, and Workers send none by default.
+      "User-Agent": "deliciae-website/1.0",
+    },
     body: JSON.stringify(mail),
   });
+  if (!res.ok) console.error("Resend refused the email", res.status, (await res.text()).slice(0, 300));
   return res.ok;
 }
 
