@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | escape }}</title>
 <meta name="description" content="{{ page.description | escape }}">
-<link rel="canonical" href="https://deliciae-detailing.com{{ page.url }}">
+{% if page.noindex %}<meta name="robots" content="noindex">
+{% else %}<link rel="canonical" href="https://deliciae-detailing.com{{ page.url }}">{% endif %}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
