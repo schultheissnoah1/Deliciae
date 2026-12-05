@@ -2,9 +2,11 @@
 
 This repository contains the source for the [Deliciae website](https://www.deliciae-detailing.com/). Site files live in `site/`.
 
-## Pull request previews
+## Hosting and previews
 
-For a pull request targeting `main` from a branch in this repository, use **Open the GitHub Pages preview** in the pull request description. The preview is public and becomes available after deployment. It is removed after the pull request closes and the next deployment succeeds.
+The site is built and served by **Cloudflare Pages** (project `deliciae`): `main` is the live site at https://deliciae-detailing.com, and every other branch gets its own preview at `https://<branch>.deliciae.pages.dev`. For example, the branch `feature/seo-basics` becomes https://feature-seo-basics.deliciae.pages.dev. The link also appears in the **Cloudflare Pages** check on each pull request. The consultation form's email is sent by `functions/api/consultation.js`, which uses the `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` secrets set in the Cloudflare project.
+
+GitHub Actions only builds the site and runs `scripts/check-site.py` on pull requests (`.github/workflows/check-site.yml`).
 
 ## Project status
 

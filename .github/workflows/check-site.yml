@@ -1,0 +1,27 @@
+name: Check site
+
+# The site is built and served by Cloudflare Pages (production from main, a preview for every
+# branch). This workflow only builds the site and runs the link and page checks on pull requests.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Build and check the site
+        run: |
+          JEKYLL_ENV=production bundle exec jekyll build --source site --destination _site --baseurl ""
+          python3 scripts/check-site.py ""
