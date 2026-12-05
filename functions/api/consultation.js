@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
   const data = {
     first: field("fn"), last: field("ln"), email: field("em"),
     code: field("ph-cc", 8), phone: field("ph", 40),
-    interior: field("interior"), exterior: field("exterior"), message: field("msg", 5000),
+    aircraft: ["Private jet", "Helicopter"].includes(field("aircraft")) ? field("aircraft") : "", interior: field("interior", 400), exterior: field("exterior", 400), message: field("msg", 5000),
   };
   if (!data.first || !data.last || !data.phone || !EMAIL.test(data.email)) {
     return reply(400, "Please fill in all fields marked with *.");
@@ -65,6 +65,7 @@ export async function onRequestPost({ request, env }) {
     `Name: ${name}`,
     `Email: ${data.email}`,
     `Phone: ${data.code} ${data.phone}`,
+    `Aircraft: ${data.aircraft || "-"}`,
     `Interior: ${data.interior || "-"}`,
     `Exterior: ${data.exterior || "-"}`,
     "",

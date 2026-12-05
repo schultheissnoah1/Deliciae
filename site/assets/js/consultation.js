@@ -1,4 +1,4 @@
-// Request a private consultation: Interior / Exterior level dropdowns and the sent state.
+// Request a private consultation: Private Jets / Helicopters choice, Interior / Exterior level dropdowns and the sent state.
 // Sending: the form is posted to /api/consultation (functions/api/consultation.js), which checks
 // the Turnstile spam check and emails the request through Resend.
 (function () {
@@ -9,7 +9,7 @@
   function group(key) {
     var toggle = form.querySelector('[data-act="' + key + '.toggle"]');
     var list = document.getElementById('dd-' + key);
-    var items = list ? list.querySelectorAll('[data-act="lv.pick"]') : [];
+    var all = list ? list.querySelectorAll('[data-act="lv.pick"]') : [];
     var summary = toggle.lastElementChild.firstElementChild;
     var label = toggle.firstElementChild;
     var chevron = toggle.querySelector('svg');
@@ -17,9 +17,18 @@
     field.type = 'hidden'; field.name = key === 'int' ? 'interior' : 'exterior';
     form.appendChild(field);
 
-    function chosen() {
+    var items = all;
+    function visible() {
       var out = [];
-      for (var i = 0; i < items.length; i++) if (items[i].getAttribute('aria-checked') === 'true') out.push(items[i].getAttribute('data-code'));
+      for (var i = 0; i < all.length; i++) if (!all[i].hidden) out.push(all[i]);
+      return out;
+    }
+    function chosen(withNames) {
+      var out = [];
+      for (var i = 0; i < items.length; i++) if (items[i].getAttribute('aria-checked') === 'true') {
+        var code = items[i].getAttribute('data-code');
+        out.push(withNames ? code + ' ' + items[i].lastElementChild.firstElementChild.textContent : code);
+      }
       return out;
     }
     function paint() {
@@ -30,7 +39,7 @@
       toggle.style.borderBottomColor = open || n ? ACTIVE : LINE;
       label.style.color = n ? ACTIVE : INK;
       summary.textContent = n === 0 ? 'Select levels' : (n === 1 ? picked[0] + ' selected' : n + ' levels selected');
-      field.value = picked.join(', ');
+      field.value = chosen(true).join(', ');
       for (var i = 0; i < items.length; i++) {
         var on = items[i].getAttribute('aria-checked') === 'true';
         items[i].firstElementChild.style.background = on ? ACTIVE : 'transparent';
@@ -41,16 +50,44 @@
       toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
       paint();
     });
-    for (var i = 0; i < items.length; i++) items[i].addEventListener('click', function () {
+    for (var i = 0; i < all.length; i++) all[i].addEventListener('click', function () {
       this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
       paint();
     });
+    // Show only the levels for the chosen aircraft; switching clears the other aircraft's picks.
+    function setAircraft(kind) {
+      for (var i = 0; i < all.length; i++) {
+        var mine = all[i].getAttribute('data-aircraft') === kind;
+        all[i].hidden = !mine;
+        if (!mine) all[i].setAttribute('aria-checked', 'false');
+      }
+      items = visible();
+      paint();
+    }
     paint();
+    return { setAircraft: setAircraft, reset: function () { for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-checked', 'false'); paint(); } };
   }
-  group('int');
-  group('ext');
-  // Interior starts open and Exterior closed, as on the design.
-  form.querySelector('[data-act="ext.toggle"]').click();
+  var groups = [group('int'), group('ext')];
+
+  // Private Jets / Helicopters: which set of levels the dropdowns show. Both dropdowns start closed.
+  var aircraftField = document.createElement('input');
+  aircraftField.type = 'hidden'; aircraftField.name = 'aircraft';
+  form.appendChild(aircraftField);
+  var picks = form.querySelectorAll('[data-aircraft-pick]');
+  function chooseAircraft(kind) {
+    for (var i = 0; i < picks.length; i++) {
+      var on = picks[i].getAttribute('data-aircraft-pick') === kind;
+      picks[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      picks[i].style.fontWeight = on ? '400' : '300';
+      picks[i].style.opacity = on ? '1' : '.55';
+      picks[i].style.borderBottomColor = on ? '#6E1A2A' : 'transparent';
+    }
+    aircraftField.value = kind === 'he' ? 'Helicopter' : 'Private jet';
+    for (var g = 0; g < groups.length; g++) groups[g].setAircraft(kind);
+  }
+  for (var p = 0; p < picks.length; p++) picks[p].addEventListener('click', function () { chooseAircraft(this.getAttribute('data-aircraft-pick')); });
+  var startKind = /[?&]aircraft=he\b/.test(location.search) ? 'he' : 'pj';
+  chooseAircraft(startKind);
 
   function show(key) {
     var parts = document.querySelectorAll('[data-state]');
@@ -70,6 +107,8 @@
         if (!result.ok) throw new Error(result.data.message || 'Your request could not be sent.');
         status.textContent = '';
         form.reset();
+        for (var g = 0; g < groups.length; g++) groups[g].reset();
+        chooseAircraft(startKind);
         show('sent');
       })
       .catch(function (error) {
