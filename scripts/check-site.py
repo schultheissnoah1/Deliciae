@@ -16,7 +16,8 @@ class Page(HTMLParser):
         attributes = dict(attrs)
         if attributes.get("id"):
             self.ids.add(attributes["id"])
-        if tag == "script":
+        # Structured data for search engines (application/ld+json) is data, not code to run.
+        if tag == "script" and attributes.get("type") != "application/ld+json":
             self.scripts.append(attributes.get("src"))
         self.links.extend(attributes[key] for key in ("href", "src") if attributes.get(key))
 
