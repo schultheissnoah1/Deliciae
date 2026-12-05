@@ -8,7 +8,8 @@
   }
   // ?tab=<state> opens a page on that state (e.g. /legal/?tab=privacy).
   var tab = new URLSearchParams(window.location.search).get('tab');
-  if (tab && document.querySelector('[data-state="' + tab + '"]')) show(tab);
+  // Compare values directly (not via a selector) so an odd ?tab= value can't break the page.
+  if (tab) for (var j = 0; j < sections.length; j++) if (sections[j].getAttribute('data-state') === tab) { show(tab); break; }
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-set]');
     if (!button) return;

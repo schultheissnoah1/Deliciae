@@ -1,5 +1,6 @@
 // Request a private consultation: Interior / Exterior level dropdowns and the sent state.
-// Sending the request by email is added in a later step (form email + spam protection).
+// Sending: the form is posted to /api/consultation (functions/api/consultation.js), which checks
+// the Turnstile spam check and emails the request through Resend.
 (function () {
   var form = document.querySelector('form[data-act="submit"]');
   if (!form) return;
@@ -56,23 +57,46 @@
     for (var i = 0; i < parts.length; i++) parts[i].hidden = parts[i].getAttribute('data-state') !== key;
     window.scrollTo(0, 0);
   }
-  // The consent box can only be ticked after the Privacy Policy has been opened.
-  // It stays required, so the browser still asks for it before sending.
-  var consent = document.getElementById('consent');
-  var privacy = form.querySelector('[data-privacy-link]');
-  if (consent && privacy) {
-    var unlock = function () { consent.removeAttribute('data-locked'); };
-    privacy.addEventListener('click', unlock);
-    privacy.addEventListener('auxclick', unlock);
-    consent.addEventListener('click', function (event) {
-      if (consent.hasAttribute('data-locked')) { event.preventDefault(); privacy.focus(); }
-    });
-  }
-
+  var button = form.querySelector('button[type="submit"]');
+  var status = document.getElementById('form-status');
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    show('sent');
+    if (button.disabled) return;
+    button.disabled = true; button.style.opacity = '.5';
+    status.textContent = 'Sending…';
+    fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (result) {
+        if (!result.ok) throw new Error(result.data.message || 'Your request could not be sent.');
+        status.textContent = '';
+        form.reset();
+        show('sent');
+      })
+      .catch(function (error) {
+        status.textContent = (error && error.message ? error.message : 'Your request could not be sent.') + ' You can also email contact@deliciae-detailing.com.';
+      })
+      .then(function () {
+        button.disabled = false; button.style.opacity = '';
+        if (window.turnstile) window.turnstile.reset();
+      });
   });
+  // Phone: size the country menu to the country that is selected (not its widest entry),
+  // so the number box gets the rest of the row and the whole number stays visible.
+  var cc = document.getElementById('ph-cc');
+  if (cc) {
+    var ruler = document.createElement('canvas').getContext('2d');
+    var fitCountry = function () {
+      var st = getComputedStyle(cc), opt = cc.options[cc.selectedIndex];
+      if (!opt) return;
+      ruler.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+      var pad = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight);
+      cc.style.width = Math.ceil(ruler.measureText(opt.text).width + pad + 2) + 'px';
+    };
+    cc.addEventListener('change', fitCountry);
+    fitCountry();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCountry);
+  }
+
   document.addEventListener('click', function (event) {
     var back = event.target.closest('[data-set="form"]');
     if (back) { event.preventDefault(); show('form'); }
