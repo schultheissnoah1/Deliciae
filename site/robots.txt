@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deliciae-detailing.com/sitemap.xml
