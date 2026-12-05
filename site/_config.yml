@@ -1,0 +1,4 @@
+# Jekyll skips files that start with "_" unless they're listed here.
+# _headers is read by Cloudflare Pages (security headers for every page).
+include:
+  - _headers
