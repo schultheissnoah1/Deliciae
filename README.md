@@ -36,7 +36,7 @@ What it checks:
 | Site | every page loads with the right tab title; CSS, scripts, fonts and logo load; HTML isn't cached for long; security headers; unknown pages return 404 |
 | Domain | nameservers are Cloudflare's; the domain and `www` no longer point to Squarespace; `http://` and `www` redirect to `https://deliciae-detailing.com` |
 | Mailbox | Google Workspace MX records are still there (contact@ keeps receiving mail); one SPF record; Google DKIM; DMARC; DNSSEC |
-| Resend | the `send` MX and SPF records and the `resend._domainkey` DKIM record exist; the domain is verified; a test email is accepted |
+| Resend | the `send` MX and SPF records (Amazon SES or Resend's own `rmta.net` servers) and the `resend._domainkey` DKIM record exist; the domain is verified; a test email is accepted |
 | Form | Turnstile is on the form page; the endpoint refuses GET, empty requests, requests without the spam check and requests without consent |
 
 The checks are tested offline against a fake site, DNS and Resend: `python3 -m unittest discover -s tests`.

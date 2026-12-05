@@ -164,12 +164,18 @@ def check_dns(domain, doh, mail_mx):
     report("PASS" if any("p=" in t for t in google_dkim) else "WARN", "Google Workspace DKIM",
            "" if google_dkim else "none; turn on DKIM in Google Admin > Apps > Gmail > Authenticate email")
 
+    # Resend's sending records: older setups use Amazon SES (amazonses.com) directly; newer ones
+    # point "send" at Resend's own servers (a CNAME to *.rmta.net) that carry the MX and SPF.
+    RESEND_HOSTS = ("amazonses.com", "amazonaws.com", "rmta.net")
+    send_cname = dns(doh, "send." + domain, "CNAME") or []
     send_mx = dns(doh, "send." + domain, "MX") or []
-    report("PASS" if any("amazonses.com" in m or "amazonaws.com" in m for m in send_mx) else "FAIL",
-           "Resend MX record (send.)", ", ".join(send_mx) or "missing")
+    report("PASS" if any(h in r for r in send_cname + send_mx for h in RESEND_HOSTS) else "FAIL",
+           "Resend MX record (send.)", ", ".join(send_cname + send_mx) or "missing")
     send_txt = dns(doh, "send." + domain, "TXT") or []
-    report("PASS" if any(t.startswith("v=spf1") and "amazonses.com" in t for t in send_txt) else "FAIL",
-           "Resend SPF record (send.)", ", ".join(send_txt) or "missing")
+    spf_ok = any(t.startswith("v=spf1") and any(h in t for h in RESEND_HOSTS) for t in send_txt) \
+        or any("rmta.net" in c for c in send_cname)
+    report("PASS" if spf_ok else "FAIL", "Resend SPF record (send.)",
+           ", ".join(send_txt) or ("handled by Resend through " + send_cname[0] if send_cname else "missing"))
     dkim = dns(doh, "resend._domainkey." + domain, "TXT") or []
     report("PASS" if any("p=" in t for t in dkim) else "FAIL", "Resend DKIM record (resend._domainkey)",
            "" if dkim else "missing (if it shows as a CNAME/proxied, set it to DNS only)")

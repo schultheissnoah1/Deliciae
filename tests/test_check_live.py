@@ -205,6 +205,15 @@ class CheckLiveTest(unittest.TestCase):
         for name in ("Resend MX", "Resend SPF", "Resend DKIM"):
             self.assertTrue(self.line(out, name).startswith("FAIL"), name)
 
+    def test_resend_records_on_rmta_pass(self):
+        self.fake.dns.pop(("send." + DOMAIN, "MX")); self.fake.dns.pop(("send." + DOMAIN, "TXT"))
+        self.fake.dns[("send." + DOMAIN, "CNAME")] = ["send.forge.rmta.net."]
+        self.fake.dns[("send." + DOMAIN, "MX")] = ["10 feedback.forge.rmta.net."]
+        code, out = self.run_checks("--domain", DOMAIN)
+        self.assertEqual(code, 0, out)
+        self.assertTrue(self.line(out, "Resend MX").startswith("PASS"))
+        self.assertTrue(self.line(out, "Resend SPF").startswith("PASS"))
+
     def test_mail_hygiene_warns_only(self):
         self.fake.dns[(DOMAIN, "TXT")] = ['"google-site-verification=abc"']
         for key in [("_dmarc." + DOMAIN, "TXT"), (DOMAIN, "DS"), ("google._domainkey." + DOMAIN, "TXT")]:
