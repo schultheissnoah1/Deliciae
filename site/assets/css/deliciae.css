@@ -78,6 +78,8 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
   .nav-desktop { display: none !important; }
   .nav-open { display: flex !important; }
   header nav { min-height: 72px !important; flex-wrap: nowrap !important; }
+  /* About, Certifications: heading above the text, never beside it */
+  main [style*="grid-template-columns:minmax(0,1fr) minmax(0,760px)"] { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
 /* ---------- Phones and small tablets ---------- */
@@ -88,9 +90,20 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
   main > section[aria-labelledby="h-h"] > img { left: auto !important; right: -30px; top: 96px !important; width: 300px !important; }
   main > section[aria-labelledby="h-h"] > div { position: relative !important; padding-top: 280px !important; }
   main > section[aria-labelledby="h-h"] h1 { font-size: 46px !important; }
-  /* Every aircraft rows: number + text, window below */
+  /* Home hero: jet mark centred and fully on screen */
+  main > section[aria-labelledby="h-h"] > img { left: 50% !important; right: auto !important; transform: translateX(-50%); width: min(300px, calc(100% - 40px)) !important; }
+  /* Every aircraft rows: number, then title with its arrow, then the window */
+  main a[style*="grid-template-columns:40px"][style] { grid-template-columns: minmax(0, 1fr) auto !important; }
+  main a[style*="grid-template-columns:40px"] > span:first-child { grid-column: 1 / -1; }
   main a[style*="grid-template-columns:40px"] > .win { grid-column: 1 / -1; justify-self: center; }
-  main a[style*="grid-template-columns:40px"] > span:last-child { display: none; }
+  main a[style*="grid-template-columns:40px"] > span:last-child { grid-column: 2; grid-row: 2; }
+  /* Services heading: the "FOR HELICOPTERS" label moves under it when there is no room */
+  main div:has(> h2[id^="sv-h"]) { flex-wrap: wrap; }
+  /* Contact section: phone, email and addresses first, then the consultation link */
+  section[aria-labelledby="cta-h"] > div > div:first-child { display: contents; }
+  section[aria-labelledby="cta-h"] > div { flex-direction: column; align-items: stretch !important; gap: 0 !important; }
+  section[aria-labelledby="cta-h"] > div > div:last-child { order: 1; flex: none !important; padding-bottom: 0 !important; margin: 18px 0 34px; }
+  section[aria-labelledby="cta-h"] a.cta { order: 2; }
   /* text that must not run off the screen */
   main h1, main h2 { overflow-wrap: break-word; }
   /* multi-column grids collapse to one column */
