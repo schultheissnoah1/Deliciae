@@ -104,6 +104,9 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
   section[aria-labelledby="cta-h"] > div { flex-direction: column; align-items: stretch !important; gap: 0 !important; }
   section[aria-labelledby="cta-h"] > div > div:last-child { order: 1; flex: none !important; padding-bottom: 0 !important; margin: 18px 0 34px; }
   section[aria-labelledby="cta-h"] a.cta { order: 2; }
+  /* About, Partners: section grows to fit both logos (fixed height only on larger screens) */
+  main section[aria-labelledby="p-h"] { height: auto !important; }
+  main section[aria-labelledby="p-h"] > div { padding-bottom: 100px !important; }
   /* text that must not run off the screen */
   main h1, main h2 { overflow-wrap: break-word; }
   /* multi-column grids collapse to one column */
