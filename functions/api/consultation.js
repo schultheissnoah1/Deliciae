@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
   if (!data.first || !data.last || !data.phone || !EMAIL.test(data.email)) {
     return reply(400, "Please fill in all fields marked with *.");
   }
-  if (field("consent") !== "on") return reply(400, "Please agree to the Privacy Policy.");
+  if (field("consent") !== "on") return reply(400, "Please agree to the Privacy Policy and Terms & Conditions.");
 
   const token = field("cf-turnstile-response", 4096);
   if (!token) return reply(403, "The spam check did not load. Please reload the page and try again.");
