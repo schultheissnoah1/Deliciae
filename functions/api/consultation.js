@@ -22,8 +22,8 @@ function emailHtml({ eyebrow, title, intro, label, rows, message }) {
 <tr><td style="background:#170A0C;padding:26px 32px"><div style="font-family:${SERIF};font-size:22px;letter-spacing:.32em;color:#F8F3EA">DELICIAE</div><div style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:.42em;color:#C8A97E;margin-top:4px">JET DETAILING</div></td></tr>
 <tr><td style="padding:36px 32px 8px"><div style="font-family:${SANS};font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#6E1A2A">${esc(eyebrow)}</div><div style="font-family:${SERIF};font-size:30px;line-height:1.2;color:#2A1E20;margin:10px 0 14px">${esc(title)}</div><div style="font-family:${SANS};font-size:16px;line-height:1.6;color:#4A3F41">${esc(intro)}</div></td></tr>
 <tr><td style="padding:16px 32px 0">${label ? `<div style="font-family:${SANS};font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8A7A6E;margin:12px 0 4px">${esc(label)}</div>` : ""}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${detail}</table></td></tr>
-<tr><td style="padding:22px 32px 8px"><div style="font-family:${SANS};font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8A7A6E;margin-bottom:8px">Message</div><div style="font-family:${SANS};font-size:15px;line-height:1.6;color:#2A1E20;white-space:pre-wrap">${esc(message || "-")}</div></td></tr>
-<tr><td style="padding:34px 32px 30px"><div style="border-top:1px solid #E6DCCB;padding-top:20px;font-family:${SANS};font-size:13px;line-height:1.7;color:#8A7A6E">Deliciae Jet Detailing<br><br><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6E1A2A">Headquarters</span><br>Via Cantonale 176<br>6537 Grono, Switzerland<br><br><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6E1A2A">Main base</span><br>LSZA Lugano Airport<br><br><a href="tel:+41796008771" style="color:#8A7A6E;text-decoration:none">+41 79 600 87 71</a><br><a href="mailto:contact@deliciae-detailing.com" style="color:#6E1A2A">contact@deliciae-detailing.com</a></div></td></tr>
+<tr><td style="padding:22px 32px 0"><div style="font-family:${SANS};font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8A7A6E;margin-bottom:8px">Message</div><div style="font-family:${SANS};font-size:15px;line-height:1.6;color:#2A1E20;white-space:pre-wrap">${esc(message || "-")}</div></td></tr>
+<tr><td style="padding:22px 32px 30px"><div style="border-top:1px solid #E6DCCB;padding-top:20px;font-family:${SANS};font-size:13px;line-height:1.7;color:#8A7A6E"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2A1E20">Deliciae Jet Detailing</span><br><br><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6E1A2A">Headquarters</span><br>Via Cantonale 176<br>6537 Grono, Switzerland<br><br><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6E1A2A">Main base</span><br>LSZA Lugano Airport<br><br><a href="tel:+41796008771" style="color:#8A7A6E;text-decoration:none">+41 79 600 87 71</a><br><a href="mailto:contact@deliciae-detailing.com" style="color:#6E1A2A">contact@deliciae-detailing.com</a></div></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -100,7 +100,7 @@ export async function onRequestPost({ request, env }) {
     to: [TO],
     reply_to: data.email,
     subject: `Consultation Request | ${name} ${data.aircraft}`.trim(),
-    text: `New consultation request on ${when}\n\n${name}\n\nA new request came in through deliciae-detailing.com.\n\n${lines}\n\nReply to this email to answer ${data.first} directly.\n\n${FOOTER_TEXT}`,
+    text: `New consultation request on ${when}\n\n${name}\n\nA new request came in through deliciae-detailing.com.\n\n${lines}\n\nReply to this email to answer ${data.first} directly.`,
   });
   if (!toNoah) return reply(502, "Your request could not be sent. Please email us directly.");
 
@@ -109,6 +109,7 @@ export async function onRequestPost({ request, env }) {
   await send(env, {
     from: FROM,
     to: [data.email],
+    bcc: [TO], // Noah gets the same copy the client sees
     reply_to: TO,
     subject: "Consultation Request to Deliciae Jet Detailing",
     text: `Dear ${data.first},\n\n${thanks}\n\nA copy of what you sent us:\n\n${lines}\n\n${FOOTER_TEXT}`,
