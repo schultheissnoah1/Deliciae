@@ -92,7 +92,11 @@
   function show(key) {
     var parts = document.querySelectorAll('[data-state]');
     for (var i = 0; i < parts.length; i++) parts[i].hidden = parts[i].getAttribute('data-state') !== key;
-    window.scrollTo(0, 0);
+    // On phones the burgundy panel sits above the message, so going to the top of the
+    // page would hide the "Thank you." Scroll to the message itself when it is lower down.
+    var note = key === 'sent' && document.querySelector('[data-state="sent"] [role="status"]');
+    var top = note ? note.getBoundingClientRect().top + window.pageYOffset : 0;
+    window.scrollTo(0, top > window.innerHeight / 2 ? top - 24 : 0);
   }
   var button = form.querySelector('button[type="submit"]');
   var status = document.getElementById('form-status');
